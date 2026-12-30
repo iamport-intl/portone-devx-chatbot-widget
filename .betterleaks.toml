@@ -1,0 +1,16 @@
+# Secret scan config: betterleaks built-in rules + PortOne key formats.
+# GitHub secret scanning does not know PortOne keys, so these two rules cover them.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "portone-merchant-key"
+description = "PortOne (Chaipay) merchant key: 16 letters in a key field"
+regex = '''(?i)(?:(?:chaipay|chaiport|portone|merchant|client)[_-]?key\w*|["']key)["']?\s*[:=]\s*["']?([A-Za-z]{16})(?:["'\s,;]|$)'''
+keywords = ["chaipay", "chaiport", "portone", "key"]
+
+[[rules]]
+id = "portone-secret-key"
+description = "PortOne (Chaipay) merchant secret key: 64 hex characters in a secret field"
+regex = '''(?i)secret[_-]?key["']?\s*[:=]\s*["']?([0-9a-f]{64})\b'''
+keywords = ["secret"]
